@@ -7,8 +7,8 @@ const SplashScreen = ({ onStart }) => {
   const handleStart = () => {
     setExit(true);
     setTimeout(() => {
-      onStart(); // trigger masuk ke halaman personalisasi
-    }, 1000); // delay agar animasi sempat terlihat
+      onStart(); 
+    }, 1000); 
   };
 
   return (

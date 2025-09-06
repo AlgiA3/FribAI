@@ -1,3 +1,4 @@
+// App.jsx
 import React, { useContext, useState, useEffect } from "react";
 import "./App.css";
 import { Canvas } from "@react-three/fiber";
@@ -21,23 +22,32 @@ function App() {
     setIsListening,
     startRecording,
     stopRecording,
-    setSelectedGender,
     setSelectedBackground,
-    selectedGender,
     selectedBackground,
+    setSelectedCharacterName,
+    selectedCharacterName,
   } = useContext(dataContext);
 
   const [showSplash, setShowSplash] = useState(true);
   const [showPersonalization, setShowPersonalization] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
+  const { loadConversationFromHistory } = useContext(dataContext);
   const handleStartApp = () => {
+    console.log("LOG: Starting app, showing personalization.");
     setShowSplash(false);
     setShowPersonalization(true);
   };
 
-  const handlePersonalizationComplete = ({ gender, background }) => {
-    setSelectedGender(gender);
+  const handlePersonalizationComplete = ({ characterName, background }) => {
+    console.log(
+      "LOG: Personalization complete. Character:",
+      characterName,
+      "Background:",
+      background
+    );
+    if (setSelectedCharacterName) {
+      setSelectedCharacterName(characterName);
+    }
     setSelectedBackground(background);
     setShowPersonalization(false);
   };
@@ -50,6 +60,7 @@ function App() {
   };
 
   const handleStopRecording = () => {
+    console.log("LOG: Stop recording triggered.");
     stopRecording();
     setIsListening(false);
     setSpeaking(false);
@@ -57,6 +68,7 @@ function App() {
   };
 
   const handleRepeatRecording = () => {
+    console.log("LOG: Repeat recording triggered.");
     window.speechSynthesis.cancel();
     stopRecording();
     setIsListening(false);
@@ -68,7 +80,8 @@ function App() {
   };
 
   const handleSessionSelect = (session) => {
-    setConversation(session.messages || []);
+    console.log("LOG: Session selected:", session.sessionId);
+    loadConversationFromHistory(session.sessionId);
     setIsSidebarOpen(false);
   };
 
@@ -79,7 +92,7 @@ function App() {
   }, []);
 
   if (showSplash) return <SplashScreen onStart={handleStartApp} />;
-  if (showPersonalization || !selectedGender || !selectedBackground)
+  if (showPersonalization || !selectedCharacterName || !selectedBackground)
     return <Personalization onComplete={handlePersonalizationComplete} />;
 
   return (
@@ -153,7 +166,7 @@ function App() {
       </div>
 
       <div className="conversation-history-side">
-        <h2>Riwayat Percakapan</h2>
+        <h2>Transkrip Percakapan</h2>
         <div className="conversation-history">
           {conversation.length > 0 ? (
             conversation.map((msg, index) => (

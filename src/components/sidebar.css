@@ -1,4 +1,4 @@
-/* Tambahan/Perbaikan Sidebar Container */
+
 .sidebar-container {
   background-color: #1e1e1e;
   color: white;
@@ -116,6 +116,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 20px; /* Tambahkan margin bawah */
 }
 
 .sidebar-header h2 {
@@ -136,9 +137,32 @@
   cursor: pointer;
 }
 
-.sidebar-auth {
-  margin: 20px 0;
+/* Perbaikan: Atur margin untuk memisahkan header dan body */
+.sidebar-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
+
+/* Tambahkan gaya untuk tombol "Sesi Baru" */
+.new-session-btn {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  background-color: #00ff88;
+  color: #1e1e1e;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.new-session-btn:hover {
+  background-color: #00e676;
+}
+
 
 .sidebar-button {
   width: 100%;
@@ -183,6 +207,10 @@
   font-size: 0.95rem;
   cursor: pointer;
   flex: 1;
+  color: #eee;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .delete-btn {
@@ -191,6 +219,7 @@
   color: #ff6666;
   font-size: 1.2rem;
   cursor: pointer;
+  padding: 0 5px;
 }
 
 .empty-history {

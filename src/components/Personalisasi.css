@@ -65,7 +65,7 @@
   border-radius: 16px;
   border: 2px solid #00ff88;
   background-color: transparent;
-  color: #00ff88;
+  color: #007b42;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.25s ease-in-out;
@@ -168,3 +168,14 @@
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
+.character-description {
+  margin-top: 12px;
+  background-color: #232323;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  max-width: 500px;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
